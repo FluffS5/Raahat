@@ -41,8 +41,8 @@ export default async function TicketPage({ params }: { params: Promise<{ id: str
         {c.is_owner && <span className="chip">You filed this</span>}
         {!c.is_owner && c.is_member && <span className="chip">You joined this</span>}
         <h3 data-no-translate>{c.title}</h3>
-        <div className="m" data-no-translate>
-          {c.affected} citizen{c.affected > 1 ? "s" : ""} affected · {SEVERITY[c.severity]} severity · {c.supports} supporters · Landmark: {c.landmark}
+        <div className="m">
+          {c.affected} {c.affected > 1 ? "citizens" : "citizen"} affected · {SEVERITY[c.severity]} severity · {c.supports} supporters · Landmark: <span data-no-translate>{c.landmark}</span>
         </div>
         <ProgressBar status={c.status} />
 
