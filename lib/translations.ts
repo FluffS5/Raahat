@@ -131,13 +131,12 @@ export const TRANSLATIONS: Record<Exclude<Language, "en">, Record<string, string
 };
 
 const DYNAMIC: Array<[RegExp, (m: RegExpMatchArray, lang: Exclude<Language, "en">) => string]> = [
-  [/^(\\d+) complaint(s)? waiting for your confirmation\\.$/, (m,l)=>l==="hi"?`${m[1]} शिकायत आपकी पुष्टि की प्रतीक्षा कर रही है।`:`${m[1]} तक्रार तुमच्या पुष्टीची प्रतीक्षा करत आहे.`],
-  [/^(\\d+) citizens? affected$/, (m,l)=>l==="hi"?`${m[1]} नागरिक प्रभावित`:`${m[1]} नागरिक प्रभावित`],
-  [/^· (\\d+) affected$/, (m,l)=>l==="hi"?`· ${m[1]} प्रभावित`:`· ${m[1]} प्रभावित`],
+  [/^(\d+) complaint(s)? waiting for your confirmation\\.$/, (m,l)=>l==="hi"?`${m[1]} शिकायत आपकी पुष्टि की प्रतीक्षा कर रही है।`:`${m[1]} तक्रार तुमच्या पुष्टीची प्रतीक्षा करत आहे.`],
+  [/^(\d+) citizens? affected$/, (m,l)=>l==="hi"?`${m[1]} नागरिक प्रभावित`:`${m[1]} नागरिक प्रभावित`],
+  [/^· (\d+) affected$/, (m,l)=>l==="hi"?`· ${m[1]} प्रभावित`:`· ${m[1]} प्रभावित`],
   [/^(.+) dashboard$/, (m,l)=>l==="hi"?`${m[1]} डैशबोर्ड`:`${m[1]} डॅशबोर्ड`],
   [/^Officer · (.+)$/, (m,l)=>l==="hi"?`अधिकारी · ${m[1]}`:`अधिकारी · ${m[1]}`],
   [/^Latest:$/, (m,l)=>l==="hi"?"नवीनतम:":"नवीनतम:"],
-  [/^Fixed in (\\d+) days?$/, (m,l)=>l==="hi"?`${m[1]} दिनों में हल`:`${m[1]} दिवसांत निराकरण`],
 
   [/^(\d+) complaint(s)? waiting for your confirmation\. Confirm or reopen below\.$/, (m,l)=>l==="hi"?`${m[1]} शिकायत आपकी पुष्टि की प्रतीक्षा कर रही हैं। नीचे पुष्टि करें या दोबारा खोलें।`:`${m[1]} तक्रारी तुमच्या पुष्टीची प्रतीक्षा करत आहेत. खाली पुष्टी करा किंवा पुन्हा उघडा.`],
   [/^Priority (\d+) · (Critical|High|Normal)$/, (m,l)=>l==="hi"?`प्राथमिकता ${m[1]} · ${({Critical:"अत्यावश्यक",High:"उच्च",Normal:"सामान्य"} as any)[m[2]]}`:`प्राधान्य ${m[1]} · ${({Critical:"अत्यंत महत्त्वाचे",High:"उच्च",Normal:"सामान्य"} as any)[m[2]]}`],
