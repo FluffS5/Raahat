@@ -23,7 +23,7 @@ function translateTree(root: Node, language: Language) {
     }
     if (node.nodeType !== Node.ELEMENT_NODE && node.nodeType !== Node.DOCUMENT_NODE) return;
     const el = node as Element;
-    if (el instanceof HTMLElement && el.isContentEditable) return;
+    if (el instanceof HTMLElement && (el.isContentEditable || el.hasAttribute("data-no-translate"))) return;
     if (el instanceof HTMLInputElement && ["text", "email", "tel", "search", "number"].includes(el.type)) {
       // Never translate what a citizen has typed into an input.
     }
