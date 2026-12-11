@@ -18,8 +18,8 @@ export default function FeedCard({ c, role }: { c: any; role: string }) {
           {role === "officer" && <span className={"pr " + pr.cls}>Priority {c.priority} · {pr.label}</span>}
         </div>
         <div>
-          <h3>{c.title}</h3>
-          <div className="m">{c.locality} · {c.landmark}</div>
+          <h3 data-no-translate>{c.title}</h3>
+          <div className="m" data-no-translate>{c.locality} · {c.landmark}</div>
         </div>
       </div>
       <ProgressBar status={c.status} />
