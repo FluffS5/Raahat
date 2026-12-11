@@ -36,8 +36,8 @@ export default function Carousel({ slides }: { slides: Slide[] }) {
           {slides.map((s, k) => (
             <div className="cr-sl" key={s.ticket} role="group" aria-label={`Slide ${k + 1} of ${n}`}>
               <span className="chip">{s.ticket}</span>
-              <h3 style={{ margin: "8px 0 2px" }}>{s.title}</h3>
-              <div className="m">{s.locality}</div>
+              <h3 style={{ margin: "8px 0 2px" }} data-no-translate>{s.title}</h3>
+              <div className="m" data-no-translate>{s.locality}</div>
               <div className="cr-ba">
                 <div className="cr-ph">{s.before && <img src={s.before} alt="Before: the citizen’s photo" />}<span>Before</span></div>
                 <div className="cr-ph">{s.after && <img src={s.after} alt="After: the authority’s proof" />}<span>After</span></div>
