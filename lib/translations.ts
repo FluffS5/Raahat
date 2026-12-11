@@ -39,7 +39,7 @@ const HI: Record<string, string> = {
   "Before":"पहले","After":"बाद में","Fixed in":"इतने दिनों में हल","Confirmed by the citizen":"नागरिक द्वारा पुष्टि की गई","Previous slide":"पिछली स्लाइड","Next slide":"अगली स्लाइड",
   "Update:":"अपडेट:","Delay:":"देरी:","Raahat":"Raahat","Citizen:":"नागरिक:","Department dashboard":"विभागीय डैशबोर्ड","Reviews by priority":"प्राथमिकता के अनुसार समीक्षा",
   "Priority":"प्राथमिकता","Normal":"सामान्य","Landmark pending check":"लैंडमार्क की जाँच बाकी","Review & update":"समीक्षा करें और अपडेट दें",
-  "Needs your confirmation":"आपकी पुष्टि ज़रूरी है","waiting for your confirmation.":"आपकी पुष्टि की प्रतीक्षा में।","Confirm or reopen below.":"नीचे पुष्टि करें या दोबारा खोलें।",
+  "Needs your confirmation":"आपकी पुष्टि ज़रूरी है","e.g. Broken drain cover on the lane":"जैसे, गली में नाली का टूटा ढक्कन","e.g. Opposite the bus stop":"जैसे, बस स्टॉप के सामने","attached":"जुड़ी हुई","waiting for your confirmation.":"आपकी पुष्टि की प्रतीक्षा में।","Confirm or reopen below.":"नीचे पुष्टि करें या दोबारा खोलें।",
   "Open the app":"ऐप खोलें","Your post":"आपकी पोस्ट","Search title, place or ticket ID":"शीर्षक, जगह या टिकट आईडी खोजें"
 };
 
@@ -80,7 +80,7 @@ const MR: Record<string, string> = {
   "Continue with OTP":"OTP सह पुढे जा","Sending…":"पाठवत आहे…","Verify and register":"पडताळा आणि नोंदणी करा","Verify and log in":"पडताळा आणि लॉग इन करा","Resend OTP":"OTP पुन्हा पाठवा","Back":"मागे","Already have an account?":"आधीच खाते आहे?","Don’t have an account?":"खाते नाही?","Something went wrong.":"काहीतरी चुकले.","That code didn’t work.":"हा कोड योग्य नाही.",
   "Report":"तक्रार नोंदवा","Describe the problem, add photos and a nearby landmark.":"समस्या सांगा, फोटो आणि जवळचा लँडमार्क जोडा.","Match":"जुळवा","Similar complaints nearby are grouped, so one issue is not scattered across many tickets.":"जवळच्या समान तक्रारी एकत्र केल्या जातात, त्यामुळे एकच समस्या अनेक तिकिटांत विभागली जात नाही.","Go public":"सार्वजनिक करा","Your complaint appears in the community feed with the right department tagged.":"तुमची तक्रार योग्य विभागासह समुदाय फीडमध्ये दिसते.","Official action":"विभागाची कारवाई","The department posts updates and uploads photo proof of the fix.":"विभाग अपडेट पोस्ट करतो आणि निराकरणाचा फोटो पुरावा अपलोड करतो.","You confirm":"तुम्ही पुष्टी करता","Only you can close it, or reopen it if the problem is still there.":"तुम्हीच तक्रार बंद करू शकता किंवा समस्या कायम असल्यास पुन्हा उघडू शकता.",
   "Before":"आधी","After":"नंतर","Fixed in":"निराकरणासाठी लागले","Confirmed by the citizen":"नागरिकाने पुष्टी केली","Previous slide":"मागील स्लाइड","Next slide":"पुढील स्लाइड",
-  "Update:":"अपडेट:","Delay:":"विलंब:","Citizen:":"नागरिक:","Review & update":"तपासा आणि अपडेट द्या","Needs your confirmation":"तुमची पुष्टी आवश्यक आहे",
+  "Update:":"अपडेट:","Delay:":"विलंब:","Citizen:":"नागरिक:","Review & update":"तपासा आणि अपडेट द्या","Needs your confirmation":"तुमची पुष्टी आवश्यक आहे","e.g. Broken drain cover on the lane":"उदा. रस्त्यावरील तुटलेले ड्रेनेज झाकण","e.g. Opposite the bus stop":"उदा. बस थांब्याच्या समोर","attached":"जोडले आहे",
   "Open the app":"अॅप उघडा"
 };
 
@@ -137,6 +137,9 @@ const DYNAMIC: Array<[RegExp, (m: RegExpMatchArray, lang: Exclude<Language, "en"
   [/^(.+) dashboard$/, (m,l)=>l==="hi"?`${m[1]} डैशबोर्ड`:`${m[1]} डॅशबोर्ड`],
   [/^Officer · (.+)$/, (m,l)=>l==="hi"?`अधिकारी · ${m[1]}`:`अधिकारी · ${m[1]}`],
   [/^Latest:$/, (m,l)=>l==="hi"?"नवीनतम:":"नवीनतम:"],
+  [/^▲ I see this too \\(\\d+\\)$/, (m,l)=>l==="hi"?`▲ मैंने भी यह देखा (${m[1]})`:`▲ मलाही हे दिसले (${m[1]})`],
+  [/^Demo mode: no email is sent\\. Type (\\d{6}) in the box below\\.$/, (m,l)=>l==="hi"?`डेमो मोड: ईमेल नहीं भेजा जाएगा। नीचे बॉक्स में ${m[1]} दर्ज करें।`:`डेमो मोड: ईमेल पाठवला जाणार नाही. खालील बॉक्समध्ये ${m[1]} टाका.`],
+
 
   [/^(\d+) complaint(s)? waiting for your confirmation\. Confirm or reopen below\.$/, (m,l)=>l==="hi"?`${m[1]} शिकायत आपकी पुष्टि की प्रतीक्षा कर रही हैं। नीचे पुष्टि करें या दोबारा खोलें।`:`${m[1]} तक्रारी तुमच्या पुष्टीची प्रतीक्षा करत आहेत. खाली पुष्टी करा किंवा पुन्हा उघडा.`],
   [/^Priority (\d+) · (Critical|High|Normal)$/, (m,l)=>l==="hi"?`प्राथमिकता ${m[1]} · ${({Critical:"अत्यावश्यक",High:"उच्च",Normal:"सामान्य"} as any)[m[2]]}`:`प्राधान्य ${m[1]} · ${({Critical:"अत्यंत महत्त्वाचे",High:"उच्च",Normal:"सामान्य"} as any)[m[2]]}`],
