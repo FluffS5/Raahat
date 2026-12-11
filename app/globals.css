@@ -85,3 +85,12 @@ input[type=file]{padding:6px}
 @media(max-width:720px){.lp-stats{grid-template-columns:1fr 1fr}.lp-three,.two{grid-template-columns:1fr}.lp-tl:before,.lp-tl:after{left:20px}.lp-ti{grid-template-columns:40px 1fr;gap:12px}.lp-ti .lp-n,.lp-ti:nth-child(even) .lp-n,.lp-ti:nth-child(odd) .lp-n{grid-column:1;grid-row:1}.lp-ti .lp-cd,.lp-ti:nth-child(even) .lp-cd,.lp-ti:nth-child(odd) .lp-cd{grid-column:2}}
 @media(max-width:560px){.cr-sl{padding:20px 46px}.cr-ba{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.cr-trk,.lp-ti,.lp-n,.lp-tl:after{transition:none}}
+
+/* Global language selector */
+body{padding-top:58px}
+.language-switcher{position:fixed;z-index:1000;top:max(10px,env(safe-area-inset-top));right:max(14px,calc((100vw - 820px)/2 + 14px));display:flex;gap:0;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card);box-shadow:0 3px 14px #302a2d14}
+.language-switcher button{border:0;background:transparent;color:var(--ink);padding:7px 12px;font-size:.86rem;cursor:pointer;white-space:nowrap}
+.language-switcher button.active{background:var(--acc);color:#fff;font-weight:700}
+.language-switcher button:focus-visible{outline:2px solid var(--acc);outline-offset:-3px}
+[lang="hi"],[lang="mr"]{font-family:system-ui,-apple-system,"Segoe UI","Nirmala UI","Noto Sans Devanagari","Mangal",sans-serif}
+@media(max-width:480px){.language-switcher button{padding:6px 9px;font-size:.8rem}}

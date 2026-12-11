@@ -18,8 +18,8 @@ export default async function SharePage() {
         <div className="card" key={c.id}>
           <span className="chip">{c.ticket}</span>
           {c.is_owner && <span className="chip st">Yours</span>}
-          <h3>{c.title}</h3>
-          <div className="m">{c.locality}</div>
+          <h3 data-no-translate>{c.title}</h3>
+          <div className="m" data-no-translate>{c.locality}</div>
           <ShareBox c={c} />
         </div>
       ))}

@@ -18,8 +18,8 @@ export default function FeedCard({ c, role }: { c: any; role: string }) {
           {role === "officer" && <span className={"pr " + pr.cls}>Priority {c.priority} · {pr.label}</span>}
         </div>
         <div>
-          <h3>{c.title}</h3>
-          <div className="m">{c.locality} · {c.landmark}</div>
+          <h3 data-no-translate>{c.title}</h3>
+          <div className="m" data-no-translate>{c.locality} · {c.landmark}</div>
         </div>
       </div>
       <ProgressBar status={c.status} />
@@ -33,11 +33,11 @@ export default function FeedCard({ c, role }: { c: any; role: string }) {
         <Link className="btn" href={`/ticket/${c.id}`}>Open ticket</Link>
       </div>
       <div className="m" style={{ marginTop: 8 }}>
-        {c.ticket} · @{c.department} · {c.affected} affected
+        <span data-no-translate>{c.ticket} · @{c.department}</span> · {c.affected} affected
         {issuePhotos.length > 1 ? ` · ${issuePhotos.length} photos` : ""}
         {c.is_owner ? " · You filed this" : c.is_member ? " · You joined this" : ""}
       </div>
-      {c.latest && <div className="m">Latest: {c.latest}</div>}
+      {c.latest && <div className="m"><span>Latest:</span> <span data-no-translate>{c.latest}</span></div>}
     </div>
   );
 }

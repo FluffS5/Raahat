@@ -33,16 +33,16 @@ export default async function TicketPage({ params }: { params: Promise<{ id: str
       <div className={"card" + (c.is_owner && c.status === "resolved" ? " alert" : "")}>
         {isOfficer && <span className={"pr " + pr.cls}>Priority {c.priority} · {pr.label}</span>}
         <span className="chip st">{STATUS_LABEL[c.status]}</span>
-        <span className="chip">{c.department}</span>
-        <span className="chip">{c.locality}</span>
+        <span className="chip" data-no-translate>{c.department}</span>
+        <span className="chip" data-no-translate>{c.locality}</span>
         <span className={"chip" + (c.landmark_check === "verified" ? "" : " w")}>
           {c.landmark_check === "verified" ? "Landmark verified" : c.landmark_check === "mismatch" ? "Landmark mismatch" : "Landmark pending check"}
         </span>
         {c.is_owner && <span className="chip">You filed this</span>}
         {!c.is_owner && c.is_member && <span className="chip">You joined this</span>}
-        <h3>{c.title}</h3>
+        <h3 data-no-translate>{c.title}</h3>
         <div className="m">
-          {c.affected} citizen{c.affected > 1 ? "s" : ""} affected · {SEVERITY[c.severity]} severity · {c.supports} supporters · Landmark: {c.landmark}
+          {c.affected} {c.affected > 1 ? "citizens" : "citizen"} affected · {SEVERITY[c.severity]} severity · {c.supports} supporters · Landmark: <span data-no-translate>{c.landmark}</span>
         </div>
         <ProgressBar status={c.status} />
 

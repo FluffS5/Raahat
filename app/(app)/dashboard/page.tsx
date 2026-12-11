@@ -85,8 +85,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
             <div className="row" style={{ alignItems: "flex-start" }}>
               {thumb && <img src={thumb.url} alt="" style={{ width: 96, height: 72, objectFit: "cover", borderRadius: 8 }} />}
               <div style={{ flex: "1 1 200px" }}>
-                <h3 style={{ marginTop: 0 }}>{c.title}</h3>
-                <div className="m">{c.landmark} · {c.affected} affected · {c.supports} supporters · {SEVERITY[c.severity]} severity</div>
+                <h3 style={{ marginTop: 0 }} data-no-translate>{c.title}</h3>
+                <div className="m"><span data-no-translate>{c.landmark}</span> · {c.affected} affected · {c.supports} supporters · {SEVERITY[c.severity]} severity</div>
               </div>
             </div>
             <ProgressBar status={c.status} />
