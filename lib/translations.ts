@@ -84,7 +84,51 @@ const MR: Record<string, string> = {
   "Open the app":"अॅप उघडा"
 };
 
-export const TRANSLATIONS: Record<Exclude<Language, "en">, Record<string, string>> = { hi: HI, mr: MR };
+
+const HI_EXTRA: Record<string, string> = {
+  "Priority":"प्राथमिकता","Landmark verified":"लैंडमार्क सत्यापित","Landmark pending check":"लैंडमार्क की जाँच बाकी","Landmark mismatch":"लैंडमार्क मेल नहीं खाता",
+  "No password needed.":"पासवर्ड की ज़रूरत नहीं।","Back":"वापस","Edit name":"नाम बदलें","Save":"सेव करें","Sign out":"लॉग आउट",
+  "Photo":"तस्वीर","Remove photo":"तस्वीर हटाएँ","Update":"अपडेट","Delay":"देरी","Citizen":"नागरिक",
+  "Update or delay reason":"अपडेट या देरी का कारण","Post update":"अपडेट पोस्ट करें","Mark delayed":"देरी के रूप में चिह्नित करें","Matches":"मेल खाता है","Doesn’t match":"मेल नहीं खाता",
+  "This complaint belongs to":"यह शिकायत इस विभाग की है","Open ticket":"टिकट खोलें","Review & update":"समीक्षा करें और अपडेट दें",
+  "Search title, place or ticket ID":"शीर्षक, स्थान या टिकट आईडी खोजें","Priority":"प्राथमिकता","All priorities":"सभी प्राथमिकताएँ",
+  "A one-time password is used to verify your sign-in.":"आपके साइन-इन को सत्यापित करने के लिए एक बार इस्तेमाल होने वाला पासवर्ड उपयोग किया जाता है।",
+  "Type the 6-digit code from your email in the box below.":"अपने ईमेल में मिला 6 अंकों का कोड नीचे दर्ज करें।",
+  "Resend OTP":"OTP दोबारा भेजें","Resend in":"दोबारा भेजें","Waiting for the citizen to confirm or reopen.":"नागरिक की पुष्टि या दोबारा खोलने की प्रतीक्षा है।",
+  "Resolution photos from the authority":"विभाग द्वारा समाधान की तस्वीरें","Your post (edit it as you like)":"आपकी पोस्ट (इसे अपनी पसंद से बदलें)",
+  "The citizen’s photo on the left, the authority’s proof photo on the right.":"बाईं ओर नागरिक की तस्वीर और दाईं ओर विभाग द्वारा दिए गए समाधान का सबूत।",
+  "Share the good news on your own social pages.":"इस अच्छी खबर को अपने सोशल मीडिया पर साझा करें।","Ticket ID":"टिकट आईडी",
+  "Landmark pending check":"लैंडमार्क की जाँच बाकी","Landmark to check":"लैंडमार्क की जाँच बाकी","Nothing confirmed yet.":"अभी तक किसी समाधान की पुष्टि नहीं हुई है।",
+  "You haven’t filed or joined any complaints yet.":"आपने अभी तक कोई शिकायत दर्ज नहीं की है या किसी शिकायत से जुड़े नहीं हैं।",
+  "Open issues by locality":"इलाके के अनुसार खुली समस्याएँ","Tickets by status":"स्थिति के अनुसार टिकट",
+  "The journey of a complaint":"शिकायत के समाधान का सफ़र","Who does what":"कौन क्या करता है",
+  "Only complaints confirmed by a citizen appear here.":"यहाँ केवल नागरिक द्वारा पुष्टि की गई शिकायतें दिखाई देती हैं।",
+  "Report it. Watch it move. Confirm it’s fixed.":"शिकायत दर्ज करें। प्रगति देखें। ठीक होने की पुष्टि करें।",
+  "No complaints match.":"कोई शिकायत मेल नहीं खाती।","Nothing matches these filters.":"इन फ़िल्टर से कोई परिणाम नहीं मिला।"
+};
+const MR_EXTRA: Record<string, string> = {
+  "Priority":"प्राधान्य","Landmark verified":"लँडमार्कची पडताळणी झाली","Landmark pending check":"लँडमार्क तपासायचा आहे","Landmark mismatch":"लँडमार्क जुळत नाही",
+  "No password needed.":"पासवर्डची गरज नाही.","Back":"मागे","Edit name":"नाव बदला","Save":"जतन करा","Sign out":"लॉग आउट",
+  "Photo":"फोटो","Remove photo":"फोटो काढा","Update":"अपडेट","Delay":"विलंब","Citizen":"नागरिक",
+  "Update or delay reason":"अपडेट किंवा विलंबाचे कारण","Post update":"अपडेट पोस्ट करा","Mark delayed":"विलंब नोंदवा","Matches":"जुळते","Doesn’t match":"जुळत नाही",
+  "This complaint belongs to":"ही तक्रार या विभागाची आहे","Open ticket":"तिकीट उघडा","Review & update":"तपासा आणि अपडेट द्या",
+  "Search title, place or ticket ID":"शीर्षक, ठिकाण किंवा तिकीट आयडी शोधा","Priority":"प्राधान्य","All priorities":"सर्व प्राधान्ये",
+  "A one-time password is used to verify your sign-in.":"तुमचा साइन-इन पडताळण्यासाठी एकदाच वापरायचा पासवर्ड वापरला जातो.",
+  "Type the 6-digit code from your email in the box below.":"तुमच्या ईमेलमधील 6 अंकी कोड खाली टाका.",
+  "Resend OTP":"OTP पुन्हा पाठवा","Waiting for the citizen to confirm or reopen.":"नागरिकाच्या पुष्टीची किंवा पुन्हा उघडण्याची प्रतीक्षा आहे.",
+  "Resolution photos from the authority":"विभागाकडून निराकरणाचे फोटो","Your post (edit it as you like)":"तुमची पोस्ट (हवी तशी संपादित करा)",
+  "The citizen’s photo on the left, the authority’s proof photo on the right.":"डावीकडे नागरिकाचा फोटो आणि उजवीकडे विभागाने दिलेला निराकरणाचा पुरावा.",
+  "Share the good news on your own social pages.":"ही आनंदाची बातमी तुमच्या सोशल मीडियावर शेअर करा.","Ticket ID":"तिकीट आयडी",
+  "Nothing confirmed yet.":"अद्याप कोणत्याही निराकरणाची पुष्टी झालेली नाही.",
+  "You haven’t filed or joined any complaints yet.":"तुम्ही अजून कोणतीही तक्रार नोंदवलेली किंवा त्यात सहभागी झालेला नाही.",
+  "Only complaints confirmed by a citizen appear here.":"नागरिकांनी पुष्टी केलेल्या तक्रारीच येथे दिसतात.",
+  "Report it. Watch it move. Confirm it’s fixed.":"तक्रार नोंदवा. प्रगती पाहा. समस्या सुटल्याची पुष्टी करा.",
+  "No complaints match.":"कोणतीही तक्रार जुळत नाही.","Nothing matches these filters.":"या फिल्टरशी काहीही जुळत नाही."
+};
+export const TRANSLATIONS: Record<Exclude<Language, "en">, Record<string, string>> = {
+  hi: { ...HI, ...HI_EXTRA },
+  mr: { ...MR, ...MR_EXTRA },
+};
 
 const DYNAMIC: Array<[RegExp, (m: RegExpMatchArray, lang: Exclude<Language, "en">) => string]> = [
   [/^(\d+) complaint(s)? waiting for your confirmation\. Confirm or reopen below\.$/, (m,l)=>l==="hi"?`${m[1]} शिकायत आपकी पुष्टि की प्रतीक्षा कर रही हैं। नीचे पुष्टि करें या दोबारा खोलें।`:`${m[1]} तक्रारी तुमच्या पुष्टीची प्रतीक्षा करत आहेत. खाली पुष्टी करा किंवा पुन्हा उघडा.`],
