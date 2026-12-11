@@ -123,7 +123,7 @@ const MR_EXTRA: Record<string, string> = {
   "You haven’t filed or joined any complaints yet.":"तुम्ही अजून कोणतीही तक्रार नोंदवलेली किंवा त्यात सहभागी झालेला नाही.",
   "Only complaints confirmed by a citizen appear here.":"नागरिकांनी पुष्टी केलेल्या तक्रारीच येथे दिसतात.",
   "Report it. Watch it move. Confirm it’s fixed.":"तक्रार नोंदवा. प्रगती पाहा. समस्या सुटल्याची पुष्टी करा.",
-  "No complaints match.":"कोणतीही तक्रार जुळत नाही.","Nothing matches these filters.":"या फिल्टरशी काहीही जुळत नाही."
+  "No complaints match.":"कोणतीही तक्रार जुळत नाही.","Confirm or reopen below.":"खाली पुष्टी करा किंवा पुन्हा उघडा.","Nothing matches these filters.":"या फिल्टरशी काहीही जुळत नाही."
 };
 export const TRANSLATIONS: Record<Exclude<Language, "en">, Record<string, string>> = {
   hi: { ...HI, ...HI_EXTRA },
@@ -131,7 +131,7 @@ export const TRANSLATIONS: Record<Exclude<Language, "en">, Record<string, string
 };
 
 const DYNAMIC: Array<[RegExp, (m: RegExpMatchArray, lang: Exclude<Language, "en">) => string]> = [
-  [/^(\d+) complaint(s)? waiting for your confirmation\\.$/, (m,l)=>l==="hi"?`${m[1]} शिकायत आपकी पुष्टि की प्रतीक्षा कर रही है।`:`${m[1]} तक्रार तुमच्या पुष्टीची प्रतीक्षा करत आहे.`],
+  [/^(\d+) complaint(s)? waiting for your confirmation\.$/, (m,l)=>l==="hi"?`${m[1]} शिकायत आपकी पुष्टि की प्रतीक्षा कर रही है।`:`${m[1]} तक्रार तुमच्या पुष्टीची प्रतीक्षा करत आहे.`],
   [/^(\d+) citizens? affected$/, (m,l)=>l==="hi"?`${m[1]} नागरिक प्रभावित`:`${m[1]} नागरिक प्रभावित`],
   [/^· (\d+) affected$/, (m,l)=>l==="hi"?`· ${m[1]} प्रभावित`:`· ${m[1]} प्रभावित`],
   [/^(.+) dashboard$/, (m,l)=>l==="hi"?`${m[1]} डैशबोर्ड`:`${m[1]} डॅशबोर्ड`],
