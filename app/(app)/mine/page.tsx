@@ -22,8 +22,8 @@ export default async function MinePage() {
           <span className="chip">{c.ticket}</span>
           <span className="chip st">{STATUS_LABEL[c.status]}</span>
           <span className="chip">{c.is_owner ? "You filed this" : "You joined this"}</span>
-          <h3>{c.title}</h3>
-          <div className="m">{c.locality} · {c.affected} affected</div>
+          <h3 data-no-translate>{c.title}</h3>
+          <div className="m"><span data-no-translate>{c.locality}</span> · {c.affected} affected</div>
           <ProgressBar status={c.status} />
           <div className="row">
             <Link className="btn pri" href={`/ticket/${c.id}`}>Open ticket</Link>
