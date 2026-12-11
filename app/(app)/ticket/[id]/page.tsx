@@ -33,8 +33,8 @@ export default async function TicketPage({ params }: { params: Promise<{ id: str
       <div className={"card" + (c.is_owner && c.status === "resolved" ? " alert" : "")}>
         {isOfficer && <span className={"pr " + pr.cls}>Priority {c.priority} · {pr.label}</span>}
         <span className="chip st">{STATUS_LABEL[c.status]}</span>
-        <span className="chip">{c.department}</span>
-        <span className="chip">{c.locality}</span>
+        <span className="chip" data-no-translate>{c.department}</span>
+        <span className="chip" data-no-translate>{c.locality}</span>
         <span className={"chip" + (c.landmark_check === "verified" ? "" : " w")}>
           {c.landmark_check === "verified" ? "Landmark verified" : c.landmark_check === "mismatch" ? "Landmark mismatch" : "Landmark pending check"}
         </span>
